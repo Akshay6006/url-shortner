@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+🌐 URL Shortener – Next.js + Prisma + SQLite
 
-## Getting Started
+A simple and fast URL Shortener built using Next.js App Router, Prisma ORM, and SQLite.
+It supports generating short URLs, redirecting users, and tracking the number of clicks.
 
-First, run the development server:
+🚀 Features
 
-```bash
+🔗 Shorten any long URL
+
+🚥 Automatic redirection using dynamic routes
+
+📊 Track number of clicks per link
+
+🗄️ SQLite database via Prisma
+
+⚙️ API route for generating short URLs
+
+⚛️ Built with Next.js App Router (src/app)
+
+📦 Tech Stack
+
+Next.js 14+
+
+Prisma ORM
+
+SQLite Database
+
+nanoid for generating short slugs
+
+Tailwind (optional)
+
+📁 Project Structure
+src/
+ ├── app/
+ │   ├── api/
+ │   │   └── shorten/
+ │   │       └── route.js
+ │   ├── [slug]/
+ │   │   └── page.js
+ │   ├── layout.js
+ │   └── page.js
+ ├── lib/
+ │   └── prisma.js
+prisma/
+ ├── schema.prisma
+ └── dev.db
+
+⚙️ Setup Instructions
+1️⃣ Install Dependencies
+npm install
+
+2️⃣ Create a .env File
+DATABASE_URL="file:./dev.db"
+
+3️⃣ Generate Prisma Client
+npx prisma generate
+
+4️⃣ Run Prisma Migrations
+npx prisma migrate dev --name init
+
+5️⃣ Start the Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+App runs at:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+http://localhost:3000
 
-## Learn More
+🔗 API Usage
+Create Short URL (POST)
+POST /api/shorten
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Body:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+{
+  "url": "https://example.com"
+}
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Response:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+{
+  "slug": "abc123",
+  "shortUrl": "http://localhost:3000/abc123"
+}
+
+🛠️ Deploy Instructions (Vercel)
+
+Push code to GitHub
+
+Go to vercel.com
+
+Click New Project
+
+Import GitHub repo
+
+Add Environment Variable:
+
+DATABASE_URL="file:./dev.db"
+
+
+Go to Project Settings → Build & Development → Install Prisma
+Add to vercel.json:
+
+{
+  "buildCommand": "npx prisma generate && next build"
+}
+
+
+Deploy 🎉
+
+🗂️ Prisma Studio (DB Viewer)
+npx prisma studio
+
+🧩 Troubleshooting
+❗ Module not found: "@/lib/prisma"
+
+Fix your alias in jsconfig.json:
+
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
+}
+
+❗ Slug coming as undefined
+
+Ensure your route folder name is:
+
+src/app/[slug]/page.js
